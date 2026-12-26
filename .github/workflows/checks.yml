@@ -1,0 +1,24 @@
+name: Checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    # Windows: the protection of the main key and Microsoft Edge for the end-to-end tests are part of it.
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci --no-fund
+      - run: npm run build
+      - run: npm run migrate:check
+      - run: npm test
+      - run: npm audit --audit-level=high

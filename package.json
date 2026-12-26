@@ -1,0 +1,33 @@
+{
+  "name": "clientloom",
+  "version": "1.0.0",
+  "description": "Self-hosted client acquisition: research, contacts, campaigns, pipeline and posts in one program",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node src/main.js",
+    "stop": "node src/stop.js",
+    "build": "node --experimental-vm-modules --no-warnings tools/check.js",
+    "migrate:check": "node tools/migrate-check.js",
+    "test": "npm run test:unit && npm run test:integration && npm run test:performance && npm run test:api && npm run test:e2e",
+    "test:unit": "node --test --test-timeout=90000 \"test/unit/*.test.js\"",
+    "test:integration": "node --test --test-timeout=90000 \"test/integration/*.test.js\"",
+    "test:performance": "node --test --test-timeout=90000 \"test/performance/*.test.js\"",
+    "test:api": "node --test --test-timeout=90000 \"test/api/*.test.js\"",
+    "test:e2e": "node --test --test-isolation=none --test-timeout=90000 \"test/e2e/*.test.js\""
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
+    "htmlparser2": "^12.0.0",
+    "imapflow": "^2.15.2",
+    "mailparser": "^3.15.12",
+    "nodemailer": "^11.2.0"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66",
+    "smtp-server": "^3.23.2"
+  }
+}
